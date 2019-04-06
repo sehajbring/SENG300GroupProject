@@ -11,8 +11,15 @@ import javax.swing.JButton;
 import javax.swing.JTextField;
 import javax.swing.ScrollPaneConstants;
 
+import Backend.FileIndexer;
 import Backend.Login;
 import Backend.OpenFile;
+
+import java.nio.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 
 import java.awt.event.ActionListener;
 import java.io.File;
@@ -39,7 +46,6 @@ public class GUI_Author_Main {
 	 * Launch the application.
 	 */
 	public static void main(String[] args) {
-		
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {
@@ -125,11 +131,11 @@ public class GUI_Author_Main {
 			}
 		});
 		JButton btnUploadPaper = new JButton("Upload");
+		/*Moved Openfile of out of Upload function for use of submit function*/
+		OpenFile of = new OpenFile(); 
 		btnUploadPaper.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				/* This opens the actual file contents into the textfield */
-				OpenFile of = new OpenFile();
-				
 				try {
 					of.PickMe();
 				} catch (Exception f) {
@@ -144,7 +150,16 @@ public class GUI_Author_Main {
 		btnSubmitPaper.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				GUI_Confirmation_Window.main(null);
-
+				File sfile = of.fileChooser.getSelectedFile();
+				FileIndexer fi = new FileIndexer(); //start up File indexer 
+				try {
+			    	Files.copy(Paths.get(sfile.toURI()), Paths.get("./" + sfile.getName()), StandardCopyOption.REPLACE_EXISTING);
+			        
+			      } catch (Exception e2) {
+			        e2.printStackTrace();
+			      }
+				txtSubmitPaper.setText("");
+				fi.entry(of.fileChooser.getSelectedFile().getName(), "username");//pass username and filename for indexing purposes
 			}
 		});
 		btnSubmitPaper.setBounds(391, 32, 89, 23);
@@ -175,10 +190,6 @@ public class GUI_Author_Main {
 		});
 		btnReviewer.setBounds(573, 7, 89, 23);
 		frmAuthorMainPage.getContentPane().add(btnReviewer);
-		
-		/**
-		 * Dear Hardeep please paste here. ^_^
-		 */
 		
 	
 	}

@@ -97,6 +97,12 @@ public class GUI_Login {
 		frmLogin.getContentPane().add(Login_Username);
 		Login_Username.setColumns(10);
 		
+		/* @Dev:Hardeep
+		 * @Note: Add String array ary to pass user to the author page so we could record author in the index file when 
+		 * submitting the file
+		 */
+		String ary[] = {Login_Username.getText()};
+		
 		//This button validates credentials and determines which GUI to direct you to upon clicking "Login"
 		JButton btnLogin = new JButton("Login");
 		btnLogin.addActionListener(new ActionListener() {
@@ -115,7 +121,11 @@ public class GUI_Login {
 						GUI_Reviewer.main(null);
 					 } 	else if (Login.newUser.getRole().equals("Author")) {
 						 frmLogin.dispose();
-						 GUI_Author_Main.main(null);	
+						/* @Dev:Hardeep
+						 * @Note: placed ary here to pass the user name string to author main page to index the file
+						 * 
+						 */
+						 GUI_Author_Main.main(ary);	
 					 }
 				}
 			}
