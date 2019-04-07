@@ -4,11 +4,16 @@ import java.awt.EventQueue;
 
 import javax.swing.JFrame;
 import javax.swing.JList;
+import javax.swing.DefaultListModel;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JComboBox;
 import javax.swing.JRadioButton;
+import javax.swing.ListSelectionModel;
+
 import java.awt.event.ActionListener;
+import java.io.*;
+import java.util.ArrayList;
 import java.awt.event.ActionEvent;
 import javax.swing.SwingConstants;
 
@@ -70,11 +75,41 @@ public class GUI_AdminReviewProc {
 		rdbtnPublish.setBounds(10, 211, 89, 23);
 		frmAdministratorReviewProcesses.getContentPane().add(rdbtnPublish);
 
-		//displays the list of submissions
-		JList listSubmissionList = new JList();
+		
+		
+		
+		/* @dev: Hardeep
+		 * @code: displays the list of submissions
+		 * filled by the index 
+		 * 
+		 */
+		DefaultListModel listModel = new DefaultListModel();
+		try
+		{
+		   BufferedReader reader = new BufferedReader(new FileReader("index.txt"));
+		   String line;
+		   while ((line = reader.readLine()) != null)
+		   {
+			   listModel.addElement(line);
+		   }
+		   reader.close();
+		}
+		catch (Exception e)
+		{
+			e.printStackTrace();
+		}
+		
+		
+		JList listSubmissionList = new JList(listModel);
+		listSubmissionList.setSelectionMode(ListSelectionModel.SINGLE_INTERVAL_SELECTION);
+		listSubmissionList.setLayoutOrientation(JList.VERTICAL);
 		listSubmissionList.setBounds(10, 29, 190, 141);
 		frmAdministratorReviewProcesses.getContentPane().add(listSubmissionList);
 		
+		/*
+		 * @Need: A action listener to send a selected submission to the selected reviewer 
+		 */
+
 		/*Use to assign a selected reviewer (need 3 minimum) to a selected submission
 		*Select a submission and a reviewer then press assign to pair them on backend
 		*/
