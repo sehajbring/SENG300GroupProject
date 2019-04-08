@@ -1,0 +1,6 @@
+List of Journals Inside Here
+
+Example:
+paper_a
+paper_b
+paper_c
