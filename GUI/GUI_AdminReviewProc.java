@@ -17,6 +17,8 @@ import java.util.ArrayList;
 import java.awt.event.ActionEvent;
 import javax.swing.SwingConstants;
 
+import Backend.txtToArray;
+
 /**
  * 
  * @author taylor.skaalrud1
@@ -120,9 +122,17 @@ public class GUI_AdminReviewProc {
 		frmAdministratorReviewProcesses.getContentPane().add(listSubmissionInfo);
 		
 		//Dropdown box of all the available Reviewers
-		JComboBox comboBox = new JComboBox();
+		
+		/*txtToArray tta = new txtToArray();
+		
+		tta.txtToEntry("user.txt");*/
+		
+		String[] txt = {"Hardeep", "Pavel", "God Emperor Taylor"};
+		
+		JComboBox comboBox = new JComboBox(txt);
 		comboBox.setBounds(362, 29, 190, 36);
 		frmAdministratorReviewProcesses.getContentPane().add(comboBox);
+		
 		
 		//Switch to Admin 
 		JButton btnBack = new JButton("Back");
