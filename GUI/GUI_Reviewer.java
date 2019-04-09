@@ -4,6 +4,7 @@ import java.awt.EventQueue;
 
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.DefaultListModel;
 import javax.swing.JButton;
 import javax.swing.JTextField;
 import javax.swing.JList;
@@ -83,7 +84,9 @@ public class GUI_Reviewer {
 		frmReviewerMainPage.getContentPane().add(lblReviewerTicket);
 		
 		//Displays the list of all the papers the reviewer is assigned to
-		JList listSubmittedPapers = new JList();
+		DefaultListModel listModel = new DefaultListModel();
+		listModel.addElement("paper_a.txt");
+		JList listSubmittedPapers = new JList(listModel);
 		listSubmittedPapers.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 		listSubmittedPapers.setBounds(10, 73, 297, 207);
 		frmReviewerMainPage.getContentPane().add(listSubmittedPapers);	
@@ -142,5 +145,14 @@ public class GUI_Reviewer {
 		});
 		btnSubmit.setBounds(425, 291, 89, 23);
 		frmReviewerMainPage.getContentPane().add(btnSubmit);
+		
+		JButton btnPreference = new JButton("Preference");
+		btnPreference.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				GUI_Reviewer_Preference.main(null);
+			}
+		});
+		btnPreference.setBounds(529, 325, 89, 23);
+		frmReviewerMainPage.getContentPane().add(btnPreference);
 	}
 }
