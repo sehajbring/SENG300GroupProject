@@ -17,6 +17,8 @@ import java.util.ArrayList;
 import java.awt.event.ActionEvent;
 import javax.swing.SwingConstants;
 
+import Backend.UserList;
+
 
 /**
  * 
@@ -126,8 +128,9 @@ public class GUI_AdminReviewProc {
 		
 		tta.txtToEntry("user.txt");*/
 		
-		String[] txt = {"Hardeep", "Pavel", "God Emperor Taylor"};
-		
+		//String[] txt = {"Hardeep", "Pavel", "God Emperor Taylor"};
+		UserList ul = new UserList();
+		String[] txt = ul.roList();
 		JComboBox comboBox = new JComboBox(txt);
 		comboBox.setBounds(362, 29, 190, 36);
 		frmAdministratorReviewProcesses.getContentPane().add(comboBox);
@@ -154,6 +157,7 @@ public class GUI_AdminReviewProc {
 		JButton btnAssign = new JButton("Assign");
 		btnAssign.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				
 				GUI_Confirmation_Window.main(null);
 
 			}
