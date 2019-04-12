@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.Vector;
 import javax.swing.event.ListSelectionListener;
 
+import Backend.Login;
 import Backend.OpenFile;
 import Backend.UserList;
 
@@ -156,10 +157,6 @@ public class GUI_Reviewer_Preference {
 		lblPreferences.setBounds(354, 132, 251, 14);
 		frameReviewer_Preference.getContentPane().add(lblPreferences);
 		
-		JLabel lblReviewers = new JLabel("Reviewers");
-		lblReviewers.setBounds(10, 371, 251, 14);
-		frameReviewer_Preference.getContentPane().add(lblReviewers);
-		
 		//Scroll pane for journals
 		JScrollPane scrollPane_Journal = new JScrollPane();
 		scrollPane_Journal.setBounds(10, 157, 251, 210);
@@ -211,10 +208,6 @@ public class GUI_Reviewer_Preference {
 		scrollBarJournal.setBackground(Color.decode("#97d7ff"));
 		scrollPane_Journal.setRowHeaderView(scrollBarJournal);
 		
-		//Scroll pane for reviewers
-		JScrollPane scrollPane_Reviewer = new JScrollPane();
-		scrollPane_Reviewer.setBounds(10, 396, 251, 210);
-		frameReviewer_Preference.getContentPane().add(scrollPane_Reviewer);
 		
 		
 		/******************************************************************
@@ -228,36 +221,10 @@ public class GUI_Reviewer_Preference {
 		 *******************************************************************
 		 *******************************************************************
 		 ******************************************************************/
-		//list of reviewers
-		UserList ul = new UserList();
-		String[] valuesR = ul.roList();;
-		
-		JList listReviewers = new JList<>(valuesR);
-		/*
-		 * listReviewers.setModel(new AbstractListModel() { ... } can be taken out, used as a test to show array within the list
-		 */
-		/*listReviewers.setModel(new AbstractListModel() {
-			UserList ul = new UserList();
-			String[] valuesR = ul.roList();;
-			public int getSize() {
-				return valuesR.length;
-			}
-			public Object getElementAt(int index) {
-				return valuesR[index];
-			}
-		});*/
-		
-		listReviewers.setSelectedIndex(0);
-		scrollPane_Reviewer.setViewportView(listReviewers);
-		
-		//scroll bar for reviewers
-		JScrollBar scrollBarReviewer = new JScrollBar();
-		scrollBarReviewer.setBackground(new Color(151, 215, 255));
-		scrollPane_Reviewer.setRowHeaderView(scrollBarReviewer);
 		
 		//preference scroll pane
 		JScrollPane scrollPane_Preferences = new JScrollPane();
-		scrollPane_Preferences.setBounds(354, 157, 251, 448);
+		scrollPane_Preferences.setBounds(354, 157, 251, 210);
 		frameReviewer_Preference.getContentPane().add(scrollPane_Preferences);
 		
 		//preference list
@@ -284,7 +251,7 @@ public class GUI_Reviewer_Preference {
 					    BufferedWriter bw = new BufferedWriter(fw);
 					    PrintWriter out = new PrintWriter(bw))
 					{
-						out.println("reviewer_1" +" "+ "paper_a");
+						out.println( listJournals.getSelectedValue() +" "+ Login.newUser.getUsername());
 					    //more code
 					} catch (IOException e) {
 					    //exception handling left as an exercise for the reader
@@ -338,25 +305,7 @@ public class GUI_Reviewer_Preference {
 		btnLeftJournal.setBounds(279, 259, 57, 23);
 		frameReviewer_Preference.getContentPane().add(btnLeftJournal);
 		
-		//Sends whatever is selected in the Reviewer into the Preferences
-		JButton btnRightReviewer = new JButton(">>");
-		btnRightReviewer.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				listPreferences.setListData(listReviewers.getSelectedValues());			
-			}
-		});
-		btnRightReviewer.setBounds(279, 458, 57, 23);
-		frameReviewer_Preference.getContentPane().add(btnRightReviewer);
-		
-		//Sends whichever Reviewer was selected in Preferences back into Reviewers
-		JButton btnLeftReviewer = new JButton("<<");
-		btnLeftReviewer.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				listReviewers.setListData(listPreferences.getSelectedValues());	
-			}
-		});
-		btnLeftReviewer.setBounds(279, 492, 57, 23);
-		frameReviewer_Preference.getContentPane().add(btnLeftReviewer);
+
 		
 		//closes the window
 		JButton btnExit = new JButton("Exit");
@@ -376,13 +325,11 @@ public class GUI_Reviewer_Preference {
 			        if (listPreferences.getSelectedIndex() == -1) {
 			        //No selection, disable fire button.
 			        	btnSave.setEnabled(false);
-			        	btnLeftReviewer.setEnabled(false);
 			        	btnLeftJournal.setEnabled(false);
 
 			        } else {
 			        //Selection, enable the fire button.
 			        	btnSave.setEnabled(true);
-			        	btnLeftReviewer.setEnabled(true);
 			        	btnLeftJournal.setEnabled(true);
 			        }
 			    }

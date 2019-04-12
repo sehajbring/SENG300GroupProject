@@ -11,10 +11,7 @@ import javax.swing.JButton;
 import javax.swing.JTextField;
 import javax.swing.ScrollPaneConstants;
 
-import Backend.Download;
-import Backend.FileIndexer;
-import Backend.Login;
-import Backend.OpenFile;
+import Backend.*;
 
 import java.nio.*;
 import java.nio.file.Files;
@@ -167,7 +164,7 @@ public class GUI_Author_Main {
 			        e2.printStackTrace();
 			      }
 				txtSubmitPaper.setText("");
-				fi.entry(of.fileChooser.getSelectedFile().getName(), "username");//pass username and filename for indexing purposes
+				fi.entry(of.fileChooser.getSelectedFile().getName(), Login.newUser.getUsername());//pass username and filename for indexing purposes
 			}
 		});
 		btnSubmitPaper.setBounds(391, 32, 89, 23);
@@ -198,6 +195,15 @@ public class GUI_Author_Main {
 		});
 		btnReviewer.setBounds(573, 7, 89, 23);
 		frmAuthorMainPage.getContentPane().add(btnReviewer);
+		
+		JButton btnPreferences = new JButton("Preferences");
+		btnPreferences.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				GUI_Author_Preference.main(null);
+			}
+		});
+		btnPreferences.setBounds(353, 352, 112, 23);
+		frmAuthorMainPage.getContentPane().add(btnPreferences);
 		
 	
 	}
