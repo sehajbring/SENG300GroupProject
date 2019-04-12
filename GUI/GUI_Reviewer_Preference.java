@@ -35,6 +35,7 @@ import java.util.Vector;
 import javax.swing.event.ListSelectionListener;
 
 import Backend.OpenFile;
+import Backend.UserList;
 
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.AbstractListModel;
@@ -178,21 +179,32 @@ public class GUI_Reviewer_Preference {
 		 *******************************************************************
 		 ******************************************************************/
 		//List of journals
-		JList listJournals = new JList<>(model);
+		
+		//gets the papers form index
+		DefaultListModel listModel = new DefaultListModel();
+		try
+		{
+		   BufferedReader reader = new BufferedReader(new FileReader("index.txt"));
+		   String line;
+		   while ((line = reader.readLine()) != null)			   
+		   {
+			   String[] lineary = line.split(" ");
+			   listModel.addElement(lineary[0]);
+		   }
+		   reader.close();
+		}
+		catch (Exception e)
+		{
+			e.printStackTrace();
+		}
+		
+		//stores the paper into the window list
+		JList listJournals = new JList<>(listModel);
 		scrollPane_Journal.setViewportView(listJournals);
-		/*
-		 * listJournals.setModel(new AbstractListModel() { ... } can be taken out, used as a test to show array within the list
-		 */
-		listJournals.setModel(new AbstractListModel() {
-			String[] valuesP = new String[] {"paper_a", "paper_b", "paper_c"};
-			public int getSize() {
-				return valuesP.length;
-			}
-			public Object getElementAt(int index) {
-				return valuesP[index];
-			}
-		});
-		listJournals.setSelectedIndex(0);
+
+		
+		
+		
 		
 		//Scroll bar for Journals 
 		JScrollBar scrollBarJournal = new JScrollBar();
@@ -217,19 +229,24 @@ public class GUI_Reviewer_Preference {
 		 *******************************************************************
 		 ******************************************************************/
 		//list of reviewers
-		JList listReviewers = new JList<>(model);
+		UserList ul = new UserList();
+		String[] valuesR = ul.roList();;
+		
+		JList listReviewers = new JList<>(valuesR);
 		/*
 		 * listReviewers.setModel(new AbstractListModel() { ... } can be taken out, used as a test to show array within the list
 		 */
-		listReviewers.setModel(new AbstractListModel() {
-			String[] valuesR = new String[] {"reviewer_1", "reviewer_2", "reviewer_3"};
+		/*listReviewers.setModel(new AbstractListModel() {
+			UserList ul = new UserList();
+			String[] valuesR = ul.roList();;
 			public int getSize() {
 				return valuesR.length;
 			}
 			public Object getElementAt(int index) {
 				return valuesR[index];
 			}
-		});
+		});*/
+		
 		listReviewers.setSelectedIndex(0);
 		scrollPane_Reviewer.setViewportView(listReviewers);
 		
