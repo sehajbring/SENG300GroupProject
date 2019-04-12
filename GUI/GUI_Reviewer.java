@@ -10,6 +10,8 @@ import javax.swing.JTextField;
 import javax.swing.JList;
 import javax.swing.ListSelectionModel;
 import java.awt.event.ActionListener;
+import java.io.BufferedReader;
+import java.io.FileReader;
 import java.awt.event.ActionEvent;
 import javax.swing.JScrollBar;
 import javax.swing.SwingConstants;
@@ -86,7 +88,22 @@ public class GUI_Reviewer {
 		
 		//Displays the list of all the papers the reviewer is assigned to
 		DefaultListModel listModel = new DefaultListModel();
-		listModel.addElement("paper_a.txt");
+		try
+		{
+		   BufferedReader reader = new BufferedReader(new FileReader("assigned.txt"));
+		   String line;
+		   while ((line = reader.readLine()) != null)			   
+		   {
+			   String[] lineary = line.split(" ");
+			   if(lineary[2].equalsIgnoreCase(Login.newUser.getUsername()))
+				   listModel.addElement(lineary[0]);
+		   }
+		   reader.close();
+		}
+		catch (Exception e)
+		{
+			e.printStackTrace();
+		}
 		JList listSubmittedPapers = new JList(listModel);
 		listSubmittedPapers.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 		listSubmittedPapers.setBounds(10, 73, 297, 207);
