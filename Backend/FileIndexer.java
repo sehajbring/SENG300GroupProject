@@ -28,4 +28,17 @@ public class FileIndexer {
 		}
 
 	}
+	public void assignedEntry(String fileName, String user){
+		
+		try(FileWriter fw = new FileWriter("assigned.txt", true);
+			    BufferedWriter bw = new BufferedWriter(fw);
+			    PrintWriter out = new PrintWriter(bw))
+			{
+			    out.println(fileName +" " + user);
+			    //more code
+			} catch (IOException e) {
+			    //exception handling left as an exercise for the reader
+		}
+
+	}
 }

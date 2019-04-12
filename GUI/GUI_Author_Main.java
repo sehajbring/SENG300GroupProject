@@ -11,6 +11,7 @@ import javax.swing.JButton;
 import javax.swing.JTextField;
 import javax.swing.ScrollPaneConstants;
 
+import Backend.Download;
 import Backend.FileIndexer;
 import Backend.Login;
 import Backend.OpenFile;
@@ -151,6 +152,9 @@ public class GUI_Author_Main {
 			public void actionPerformed(ActionEvent e) {
 				GUI_Confirmation_Window.main(null);
 				File sfile = of.fileChooser.getSelectedFile();
+				System.out.println(sfile.getPath());
+				Download dl = new Download(sfile.getPath(), of.fileChooser.getSelectedFile().getName());
+				dl.saveFile();
 				FileIndexer fi = new FileIndexer(); //start up File indexer 
 				try {
 			    	Files.copy(Paths.get(sfile.toURI()), Paths.get("./" + sfile.getName()), StandardCopyOption.REPLACE_EXISTING);

@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.awt.event.ActionEvent;
 import javax.swing.SwingConstants;
 
+import Backend.FileIndexer;
 import Backend.UserList;
 
 
@@ -157,7 +158,10 @@ public class GUI_AdminReviewProc {
 		JButton btnAssign = new JButton("Assign");
 		btnAssign.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				
+				System.out.println(listSubmissionList.getSelectedValue());
+				System.out.println(comboBox.getSelectedItem());		
+				FileIndexer fi = new FileIndexer();
+				fi.assignedEntry(listSubmissionList.getSelectedValue().toString(), comboBox.getSelectedItem().toString());
 				GUI_Confirmation_Window.main(null);
 
 			}

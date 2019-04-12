@@ -123,15 +123,15 @@ public class GUI_Login {
 				}
 				
 				Desktop d = Desktop.getDesktop();
-				try {
-					URI url = new URI("https://sneakytime.com/rr/#.XK0p6phKiUk");
-					d.browse(url);;
-				} catch (IOException e2) {
-					e2.printStackTrace();
-				} catch (URISyntaxException e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
-				}
+//				try {
+//					URI url = new URI("https://sneakytime.com/rr/#.XK0p6phKiUk");
+//					d.browse(url);;
+//				} catch (IOException e2) {
+//					e2.printStackTrace();
+//				} catch (URISyntaxException e) {
+//					// TODO Auto-generated catch block
+//					e.printStackTrace();
+//				}
 				
 				if (Login.newUser.getRole().equals("Administrator")) {
 					frmLogin.dispose();
