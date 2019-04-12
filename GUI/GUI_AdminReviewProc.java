@@ -24,6 +24,7 @@ import Backend.UserList;
 /**
  * 
  * @author taylor.skaalrud1
+ * @author pavel.chan
  * Creates the frame containing a list of submissions, their contents, a selection of potential reviewers, and the ability to assign reviewers to 
  * a paper and to finalize judgment on said paper
  */
@@ -103,7 +104,7 @@ public class GUI_AdminReviewProc {
 			e.printStackTrace();
 		}
 		
-		
+		// submission list displays the available submissions to be assigned to a reviewer
 		JList listSubmissionList = new JList(listModel);
 		listSubmissionList.setSelectionMode(ListSelectionModel.SINGLE_INTERVAL_SELECTION);
 		listSubmissionList.setLayoutOrientation(JList.VERTICAL);

@@ -22,6 +22,7 @@ import javax.swing.JTextArea;
 /** 
  * 
  * @author taylor.skaalrud1
+ * @author pavel.chan
  * Reviewer allows the user to switch to author; to admin if they possess admin level access, select papers to review, & 
  * submit support tickets to the admin
  */
@@ -146,6 +147,7 @@ public class GUI_Reviewer {
 		btnSubmit.setBounds(425, 291, 89, 23);
 		frmReviewerMainPage.getContentPane().add(btnSubmit);
 		
+		//Open a preference window for designating preferences of papers and authors
 		JButton btnPreference = new JButton("Preference");
 		btnPreference.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {

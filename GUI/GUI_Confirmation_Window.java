@@ -14,6 +14,11 @@ import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+/**
+ * Confirmation window briefly displays a confirmation of applicable actions before blinking out.
+ * @author taylor.skaalrud1
+ */
+
 public class GUI_Confirmation_Window {
 
 	private JFrame Confirmation;
@@ -59,6 +64,7 @@ public class GUI_Confirmation_Window {
 		lblConfirmed.setBounds(10, 11, 305, 48);
 		Confirmation.getContentPane().add(lblConfirmed);
 		
+		//Window waits 1.5s before disposing
 		Timer timer = new Timer(1500, new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				Confirmation.dispose();
