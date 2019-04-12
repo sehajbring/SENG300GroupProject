@@ -150,7 +150,7 @@ public class GUI_Reviewer {
 				GUI_Revision_Status.main(String.valueOf(listSubmittedPapers.getSelectedValue()));
 			}
 		});
-		btnReview.setBounds(96, 291, 89, 23);
+		btnReview.setBounds(45, 291, 89, 23);
 		frmReviewerMainPage.getContentPane().add(btnReview);
 		
 		//Used to submit a ticket to the admin
@@ -161,6 +161,7 @@ public class GUI_Reviewer {
 				Ticket[0] = textAreaReviewerTicket.getText();
 			}
 		});
+		
 		btnSubmit.setBounds(425, 291, 89, 23);
 		frmReviewerMainPage.getContentPane().add(btnSubmit);
 		
@@ -173,5 +174,21 @@ public class GUI_Reviewer {
 		});
 		btnPreference.setBounds(529, 325, 89, 23);
 		frmReviewerMainPage.getContentPane().add(btnPreference);
+		/*
+		 * @dev:Hardeep
+		 * SEHAJVEER NOTICE THIS 
+		 * Download button, when pressed downloads the file to the users desktop
+		 */
+		JButton btnDownload = new JButton("Download");
+		btnDownload.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+				listSubmittedPapers.getSelectedValue().toString();//gets the selected string from the submitted papers table table
+				
+
+			}
+		});
+		btnDownload.setBounds(174, 291, 89, 23);
+		frmReviewerMainPage.getContentPane().add(btnDownload);
 	}
 }
