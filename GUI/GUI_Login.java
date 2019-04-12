@@ -26,6 +26,7 @@ import Backend.Login;
 /**
  * 
  * @author taylor.skaalrud1
+ * @author pavel.chan
  * Login allows the user to enter the credentials and login to their highest permission level main-page or sign-up
  */
 public class GUI_Login {
@@ -122,16 +123,17 @@ public class GUI_Login {
 					LoginError.printStackTrace();
 				}
 				
-				Desktop d = Desktop.getDesktop();
-				try {
-					URI url = new URI("https://sneakytime.com/rr/#.XK0p6phKiUk");
-					d.browse(url);;
-				} catch (IOException e2) {
-					e2.printStackTrace();
-				} catch (URISyntaxException e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
-				}
+				//Uncomment to troll users
+				//Desktop d = Desktop.getDesktop();
+				//try {
+				//	URI url = new URI("https://sneakytime.com/rr/#.XK0p6phKiUk");
+				//	d.browse(url);;
+				//} catch (IOException e2) {
+				//	e2.printStackTrace();
+				//} catch (URISyntaxException e) {
+				//	// TODO Auto-generated catch block
+				//	e.printStackTrace();
+				//}
 				
 				if (Login.newUser.getRole().equals("Administrator")) {
 					frmLogin.dispose();

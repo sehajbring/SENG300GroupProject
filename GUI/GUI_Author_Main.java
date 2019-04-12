@@ -34,6 +34,7 @@ import java.awt.Canvas;
 /**
  * 
  * @author taylor.skaalrud1
+ * @author pavel.chan
  * Author main Allows the user to submit papers for review, tickets of concerns, review suggested edits made by reviewers
  * and switch to reviewer if they have at least reviewer level access
  */
@@ -101,6 +102,7 @@ public class GUI_Author_Main {
 		lblReviewStatus.setBounds(561, 61, 101, 14);
 		frmAuthorMainPage.getContentPane().add(lblReviewStatus);
 		
+		//text box that displays the selected paper for submission
 		txtSubmitPaper = new JTextField();
 		txtSubmitPaper.setBounds(90, 33, 192, 20);
 		frmAuthorMainPage.getContentPane().add(txtSubmitPaper);
@@ -130,6 +132,8 @@ public class GUI_Author_Main {
 				Ticket[0] = textAreaReview.getText();
 			}
 		});
+		
+		//Upload paper takes the selected file and places it into the system
 		JButton btnUploadPaper = new JButton("Upload");
 		/*Moved Openfile of out of Upload function for use of submit function*/
 		OpenFile of = new OpenFile(); 

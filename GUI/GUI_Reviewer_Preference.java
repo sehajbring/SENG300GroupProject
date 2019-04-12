@@ -159,6 +159,7 @@ public class GUI_Reviewer_Preference {
 		lblReviewers.setBounds(10, 371, 251, 14);
 		frameReviewer_Preference.getContentPane().add(lblReviewers);
 		
+		//Scroll pane for journals
 		JScrollPane scrollPane_Journal = new JScrollPane();
 		scrollPane_Journal.setBounds(10, 157, 251, 210);
 		frameReviewer_Preference.getContentPane().add(scrollPane_Journal);
@@ -176,6 +177,7 @@ public class GUI_Reviewer_Preference {
 		 *******************************************************************
 		 *******************************************************************
 		 ******************************************************************/
+		//List of journals
 		JList listJournals = new JList<>(model);
 		scrollPane_Journal.setViewportView(listJournals);
 		/*
@@ -192,10 +194,12 @@ public class GUI_Reviewer_Preference {
 		});
 		listJournals.setSelectedIndex(0);
 		
+		//Scroll bar for Journals 
 		JScrollBar scrollBarJournal = new JScrollBar();
 		scrollBarJournal.setBackground(Color.decode("#97d7ff"));
 		scrollPane_Journal.setRowHeaderView(scrollBarJournal);
 		
+		//Scroll pane for reviewers
 		JScrollPane scrollPane_Reviewer = new JScrollPane();
 		scrollPane_Reviewer.setBounds(10, 396, 251, 210);
 		frameReviewer_Preference.getContentPane().add(scrollPane_Reviewer);
@@ -212,6 +216,7 @@ public class GUI_Reviewer_Preference {
 		 *******************************************************************
 		 *******************************************************************
 		 ******************************************************************/
+		//list of reviewers
 		JList listReviewers = new JList<>(model);
 		/*
 		 * listReviewers.setModel(new AbstractListModel() { ... } can be taken out, used as a test to show array within the list
@@ -228,20 +233,20 @@ public class GUI_Reviewer_Preference {
 		listReviewers.setSelectedIndex(0);
 		scrollPane_Reviewer.setViewportView(listReviewers);
 		
-		
+		//scroll bar for reviewers
 		JScrollBar scrollBarReviewer = new JScrollBar();
 		scrollBarReviewer.setBackground(new Color(151, 215, 255));
 		scrollPane_Reviewer.setRowHeaderView(scrollBarReviewer);
 		
+		//preference scroll pane
 		JScrollPane scrollPane_Preferences = new JScrollPane();
 		scrollPane_Preferences.setBounds(354, 157, 251, 448);
 		frameReviewer_Preference.getContentPane().add(scrollPane_Preferences);
 		
-		
+		//preference list
 		JList listPreferences = new JList<>(model);
 		
 		//This button is to send the information within the Preferences List to a .txt file
-
 		JButton btnSave = new JButton("Save");
 		btnSave.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
@@ -283,6 +288,7 @@ public class GUI_Reviewer_Preference {
 		listPreferences.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
 		scrollPane_Preferences.setViewportView(listPreferences);
 		
+		//preference scroll list
 		JScrollBar scrollBarPreferences = new JScrollBar();
 		scrollBarPreferences.setBackground(new Color(151, 215, 255));
 		scrollPane_Preferences.setRowHeaderView(scrollBarPreferences);
@@ -335,6 +341,7 @@ public class GUI_Reviewer_Preference {
 		btnLeftReviewer.setBounds(279, 492, 57, 23);
 		frameReviewer_Preference.getContentPane().add(btnLeftReviewer);
 		
+		//closes the window
 		JButton btnExit = new JButton("Exit");
 		btnExit.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
