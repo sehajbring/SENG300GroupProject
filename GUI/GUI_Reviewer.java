@@ -16,6 +16,7 @@ import java.awt.event.ActionEvent;
 import javax.swing.JScrollBar;
 import javax.swing.SwingConstants;
 
+import Backend.Download;
 import Backend.Login;
 
 import javax.swing.JScrollPane;
@@ -181,11 +182,8 @@ public class GUI_Reviewer {
 		 */
 		JButton btnDownload = new JButton("Download");
 		btnDownload.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				
-				listSubmittedPapers.getSelectedValue().toString();//gets the selected string from the submitted papers table table
-				
-
+				Download d = new Download(listSubmittedPapers.getSelectedValue().toString());//gets the selected string from the submitted papers table table
+				d.reviewerNotice();
 			}
 		});
 		btnDownload.setBounds(174, 291, 89, 23);

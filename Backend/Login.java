@@ -1,3 +1,8 @@
+/**
+ * This class checks when a users tries to login, if they have sign up
+ * and what their role is.
+ *  @author Ajit Pawa, Jose Orellana
+ */
 package Backend;
 import java.util.*;
 import java.io.*;
@@ -6,7 +11,13 @@ public class Login {
 	
 	public static User newUser; 
 	
-	// Add new user to the system 
+	/**
+	 * Add new user to the system 
+	 * @param username
+	 * @param password
+	 * @param role
+	 * @throws Exception
+	 */
 	public static void signUp(String username, String password, String role) throws Exception {
 		try {
 			FileWriter fw = new FileWriter("users.txt",true);
@@ -22,7 +33,12 @@ public class Login {
 		}
 	}
 	
-	// Authenticate user and create instance 
+	/**
+	 * Authenticate user and create instance 
+	 * @param username
+	 * @param password
+	 * @throws Exception
+	 */
 	public static void logIn(String username, String password) throws Exception {
 	  String tempUsername, tempPassword, role; 
 	  try {
@@ -52,17 +68,5 @@ public class Login {
   }
 }
   
-  /**
-  public static void main(String[] args) throws Exception {
-	  Scanner kb = new Scanner(System.in);
-	  System.out.print("Username: ");
-	  String username = kb.next();
-	  System.out.print("Password: ");
-	  String password = kb.next();
-	  System.out.print("Role: ");
-	  String role = kb.next();
-	  signUp(username,password,role);
-	  kb.close();
-  } 
-  **/
+
 

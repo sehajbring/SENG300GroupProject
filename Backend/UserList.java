@@ -1,3 +1,8 @@
+/**
+ * 
+ * This class creates a files for the user, their password and their roles.
+ * @author Ajit Pawa, Jose Orellana
+ */
 package Backend;
 
 import java.io.BufferedReader;

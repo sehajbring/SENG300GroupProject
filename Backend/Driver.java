@@ -1,3 +1,9 @@
+/**
+ * This is the main driver class that started and initializes all windows. 
+ * 
+ * @author sehajveer bring, Ajit Pawa, Jose Orellana
+ */
+
 package Backend;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -15,7 +21,9 @@ public class Driver implements ActionListener{
 	public static void main(String[] args) {
 		GUI_Login.main(args);
 	}
-
+/**
+ * this method checks when a button is clicked.
+ */
 	@Override
 	public void actionPerformed(ActionEvent e) {
 		if(e.getActionCommand().equals("Login")) {

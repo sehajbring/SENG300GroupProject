@@ -40,6 +40,5 @@ public class FileIndexer {
 			} catch (IOException e) {
 			    //exception handling left as an exercise for the reader
 		}
-
 	}
 }
