@@ -18,8 +18,6 @@ import java.awt.event.ActionEvent;
 
 /**
  * 
- * @author taylor.skaalrud1
- * @author pavel.chan
  * Revision status allows the reviewer to enter any suggested revisions they may have for the author 
  * They can also update the active status of the paper to signal the stages of progress it is under
  */

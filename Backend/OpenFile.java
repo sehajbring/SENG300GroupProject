@@ -4,8 +4,6 @@ import java.util.Scanner;
 import javax.swing.JFileChooser;
 /**
  * Source: https://www.youtube.com/watch?v=xkcs25Ustag
- * @author taylor.skaalrud1
- * @author pavel.chan
  */
 
 public class OpenFile {

@@ -23,8 +23,6 @@ import Backend.UserList;
 
 /**
  * 
- * @author taylor.skaalrud1
- * @author pavel.chan
  * Creates the frame containing a list of submissions, their contents, a selection of potential reviewers, and the ability to assign reviewers to 
  * a paper and to finalize judgment on said paper
  */
@@ -83,7 +81,7 @@ public class GUI_AdminReviewProc {
 		
 		
 		
-		/* @dev: Hardeep
+		/*
 		 * @code: displays the list of submissions
 		 * filled by the index 
 		 * 

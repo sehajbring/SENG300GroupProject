@@ -25,8 +25,6 @@ import Backend.Login;
 
 /**
  *
- * @author taylor.skaalrud1
- * @author pavel.chan
  * Login allows the user to enter the credentials and login to their highest permission level main-page or sign-up
  */
 public class GUI_Login {
@@ -106,7 +104,7 @@ public class GUI_Login {
 		frmLogin.getContentPane().add(Login_Username);
 		Login_Username.setColumns(10);
 
-		/* @Dev:Hardeep
+		/*
 		 * @Note: Add String array ary to pass user to the author page so we could record author in the index file when
 		 * submitting the file
 		 */
@@ -142,7 +140,7 @@ public class GUI_Login {
 						GUI_Reviewer.main(null);
 					 } 	else if (Login.newUser.getRole().equals("Author")) {
 						 frmLogin.dispose();
-						/* @Dev:Hardeep
+						/*
 						 * @Note: placed ary here to pass the user name string to author main page to index the file
 						 *
 						 */

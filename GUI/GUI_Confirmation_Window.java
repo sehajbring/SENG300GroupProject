@@ -16,7 +16,6 @@ import java.awt.event.ActionListener;
 
 /**
  * Confirmation window briefly displays a confirmation of applicable actions before blinking out.
- * @author taylor.skaalrud1
  */
 
 public class GUI_Confirmation_Window {

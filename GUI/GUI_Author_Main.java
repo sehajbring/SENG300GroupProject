@@ -31,8 +31,6 @@ import java.awt.Canvas;
 
 /**
  * 
- * @author taylor.skaalrud1
- * @author pavel.chan
  * Author main Allows the user to submit papers for review, tickets of concerns, review suggested edits made by reviewers
  * and switch to reviewer if they have at least reviewer level access
  */

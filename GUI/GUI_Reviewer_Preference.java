@@ -45,7 +45,6 @@ import javax.swing.AbstractListModel;
 
 /**
  * 
- * @author pavel.chan
  * Reviewer_Preference allows the user to choose the selected journals and match accordingly with the reviewer. 
  * Once confirmed, it'll save the preference list contents into a txt file to be read elsewhere if needed.
  */

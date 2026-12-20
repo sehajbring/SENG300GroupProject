@@ -1,5 +1,4 @@
 /**
- * @author Sehajveer Bring
  * 
  * This class takes the "uploaded" file and downloads it to a file on the users desktop
  * in a new directory named 'FilesToReview'

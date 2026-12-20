@@ -8,7 +8,6 @@ import java.io.*;
  * @Function: Indexes submit files into .txt document 
  * for later use by other users
  * 
- * @Dev: Hardeep Kaler
  * 
  * */ 
 

@@ -1,7 +1,6 @@
 /**
  * This is the main driver class that started and initializes all windows. 
  * 
- * @author sehajveer bring, Ajit Pawa, Jose Orellana
  */
 
 package Backend;

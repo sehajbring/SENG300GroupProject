@@ -12,8 +12,6 @@ import java.awt.event.ActionEvent;
 
 /**
  * 
- * @author taylor.skaalrud1
- * @author pavel.chan
  * Creates the frame containing a list of tickets for the administrator to resolve
  */
 

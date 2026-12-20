@@ -21,8 +21,6 @@ import java.awt.event.ItemEvent;
 
 /**
  * 
- * @author taylor.skaalrud1
- * @author pavel.chan
  * Sign up features 4 fields (2 text, 1 password, and 1 drop-down selection) 
  * "Submit" will store the values
  * "Back closes the window and *should* open a login window"

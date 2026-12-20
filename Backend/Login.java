@@ -1,7 +1,6 @@
 /**
  * This class checks when a users tries to login, if they have sign up
  * and what their role is.
- *  @author Ajit Pawa, Jose Orellana
  */
 package Backend;
 import java.util.*;

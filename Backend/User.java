@@ -1,6 +1,5 @@
 /**
  * This initalizes the user and keeps track of their vaules.
- * @author Ajit Pawa, Jose Orellana
  */
 package Backend;
 public class User {

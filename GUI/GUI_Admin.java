@@ -9,8 +9,6 @@ import java.awt.event.ActionEvent;
 
 /**
  * 
- * @author taylor.skaalrud1
- * @author pavel.chan
  * Creates the frame containing administrator options
  */
 

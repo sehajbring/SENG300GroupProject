@@ -24,8 +24,6 @@ import javax.swing.JTextArea;
 
 /** 
  * 
- * @author taylor.skaalrud1
- * @author pavel.chan
  * Reviewer allows the user to switch to author; to admin if they possess admin level access, select papers to review, & 
  * submit support tickets to the admin
  */
@@ -176,8 +174,6 @@ public class GUI_Reviewer {
 		btnPreference.setBounds(529, 325, 89, 23);
 		frmReviewerMainPage.getContentPane().add(btnPreference);
 		/*
-		 * @dev:Hardeep
-		 * SEHAJVEER NOTICE THIS 
 		 * Download button, when pressed downloads the file to the users desktop
 		 */
 		JButton btnDownload = new JButton("Download");
