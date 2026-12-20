@@ -68,7 +68,6 @@ public class GUI_Author_Main {
 	 */
 	private void initialize() throws Exception {
 		
-		File file = new File(System.getenv("programfiles"));
 		frmAuthorMainPage = new JFrame();
 		frmAuthorMainPage.getContentPane().setBackground(Color.decode("#cee5f2"));
 		frmAuthorMainPage.setTitle("Author Main Page");

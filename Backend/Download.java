@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 
 import javax.swing.filechooser.FileSystemView;
@@ -53,59 +54,38 @@ public class Download {
 	}
 	
 	/**
+	 * Returns the folder on the user's desktop that files are downloaded into.
+	 * On Windows, FileSystemView's home directory is already the Desktop;
+	 * on macOS and Linux it is the home folder, so Desktop is added.
+	 */
+	private Path downloadDir() {
+		String OS = System.getProperty("os.name").toLowerCase();
+		if (OS.indexOf("win") >= 0) {
+			return Paths.get(FileSystemView.getFileSystemView().getHomeDirectory().getAbsolutePath(), folderName);
+		}
+		return Paths.get(System.getProperty("user.home"), "Desktop", folderName);
+	}
+
+	/**
 	 * This check weather the file was successfully downloaded for the reviewer to see.
 	 */
 	public void reviewerNotice() {
-		String OS = System.getProperty("os.name").toLowerCase();
-		String linux = "/Desktop";		
-		if (OS.indexOf("win") >= 0) {
-			File temp = new File (Paths.get(FileSystemView.getFileSystemView().getHomeDirectory().getAbsolutePath(),folderName).toString()+ "\\" +copyFileName);
-			if (temp.exists() == true ) {
-				System.out.println("File saved at: "  + Paths.get(FileSystemView.getFileSystemView().getHomeDirectory().getAbsolutePath(),folderName).toString());
-			}
+		if (downloadDir().resolve(copyFileName).toFile().exists()) {
+			System.out.println("File saved at: " + downloadDir());
 		}
-		else if(OS.indexOf("nix") >= 0 || OS.indexOf("nux") >= 0 || OS.indexOf("aix") > 0 ) {
-		 	folderName = linux + "/" + folderName;
-		 	File temp = new File (Paths.get(FileSystemView.getFileSystemView().getHomeDirectory().getAbsolutePath(),folderName).toString()+ "\\" + copyFileName);
-			if (temp.exists()) {
-				System.out.println("File saved at: "  + Paths.get(FileSystemView.getFileSystemView().getHomeDirectory().getAbsolutePath(),folderName).toString());
-			}
-		}
-		
 		else {
 			System.out.println("File not found. \nAsk author to resubmit.");
 		}
 	}
 	/**
-	 * Check to see which operating system the user is using.
-	 * According to the os, check weather directory exists, if not, create
-	 * a new directoy
+	 * Creates the download directory on the desktop if it does not exist,
+	 * then downloads the file into it.
 	 */
 	public void saveFile() {
-		String OS = System.getProperty("os.name").toLowerCase();
-		String linux = "/Desktop";
-		if (OS.indexOf("win") >= 0) {
-			if (!Files.isDirectory(Paths.get(FileSystemView.getFileSystemView().getHomeDirectory().getAbsolutePath(),folderName))) {
-				Paths.get(FileSystemView.getFileSystemView()
-						.getHomeDirectory()
-						.getAbsolutePath(),
-						folderName).toFile().mkdir();
-				System.out.println("Done");
-			}
+		if (!Files.isDirectory(downloadDir())) {
+			downloadDir().toFile().mkdirs();
+			System.out.println("Done");
 		}
-		
-		else if(OS.indexOf("nix") >= 0 || OS.indexOf("nux") >= 0 || OS.indexOf("aix") > 0 ) {
-		 	folderName = linux + "/" + folderName;
-			if (!Files.isDirectory(Paths.get(FileSystemView.getFileSystemView().getHomeDirectory().getAbsolutePath(),folderName))) {
-				Paths.get(FileSystemView.getFileSystemView()
-						.getHomeDirectory()
-						.getAbsolutePath(),
-						folderName).toFile().mkdir();
-				System.out.println("Done");
-			}
-			
-		}
-		
         downloadFile();
 	}
 	
@@ -115,7 +95,7 @@ public class Download {
 	public void downloadFile(){
 		try {
 			File afile = new File(toCopyFile);
-		    File bfile =new File(Paths.get(FileSystemView.getFileSystemView().getHomeDirectory().getAbsolutePath(),folderName).toString() + "/" + copyFileName);
+		    File bfile = downloadDir().resolve(copyFileName).toFile();
 		    inStream = new FileInputStream(afile);
 		    outStream = new FileOutputStream(bfile);
 		    byte[] buffer = new byte[1024];

@@ -40,10 +40,9 @@ public class Login {
 	 */
 	public static void logIn(String username, String password) throws Exception {
 	  String tempUsername, tempPassword, role; 
+	  newUser = null; // cleared so a failed attempt never reuses an earlier login
 	  try {
-		  String dir = System.getProperty("user.dir");
-		  dir += "\\users.txt";
-		  File users = new File(dir);
+		  File users = new File(System.getProperty("user.dir"), "users.txt");
 		  Scanner sc = new Scanner(users);
 		  while (sc.hasNextLine()) {
 			  tempUsername = sc.next();

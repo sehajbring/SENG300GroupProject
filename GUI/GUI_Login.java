@@ -4,6 +4,7 @@ import java.awt.Desktop;
 import java.awt.EventQueue;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
 import java.io.IOException;
 
 import java.awt.desktop.*;
@@ -16,6 +17,7 @@ import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.JLabel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
@@ -84,7 +86,7 @@ public class GUI_Login {
 		frmLogin.setLocationRelativeTo(null);
 
 		//U of C Icon
-		Icon logoImage = new ImageIcon("GUI\\uofclogo.jpg");;
+		Icon logoImage = new ImageIcon("GUI" + File.separator + "uofclogo.jpg");
 
 		JLabel lblUsername = new JLabel("Username:");
 		lblUsername.setBounds(24, 39, 89, 14);
@@ -119,6 +121,12 @@ public class GUI_Login {
 					Login.logIn(Login_Username.getText(), (String.valueOf(Login_Password.getPassword())));
 				} catch (Exception LoginError) {
 					LoginError.printStackTrace();
+				}
+
+				// No matching username and password in users.txt
+				if (Login.newUser == null) {
+					JOptionPane.showMessageDialog(frmLogin, "Incorrect username or password.", "Login Failed", JOptionPane.ERROR_MESSAGE);
+					return;
 				}
 
 				Desktop d = Desktop.getDesktop();
