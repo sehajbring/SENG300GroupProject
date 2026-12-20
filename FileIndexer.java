@@ -1,14 +1,12 @@
-package Backend;
-import static java.nio.file.StandardOpenOption.*;
-import java.nio.file.*;
+// package Backend;
+// import static java.nio.file.StandardOpenOption.*;
+// import java.nio.file.*;
 import java.io.*;
 
 /* @Class: File Indexer
  * 
  * @Function: Indexes submit files into .txt document 
  * for later use by other users
- * 
- * @Dev: Hardeep Kaler
  * 
  * */ 
 public class FileIndexer {

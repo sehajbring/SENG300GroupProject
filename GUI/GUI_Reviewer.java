@@ -182,6 +182,7 @@ public class GUI_Reviewer {
 		 */
 		JButton btnDownload = new JButton("Download");
 		btnDownload.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
 				Download d = new Download(listSubmittedPapers.getSelectedValue().toString());//gets the selected string from the submitted papers table table
 				d.reviewerNotice();
 			}
